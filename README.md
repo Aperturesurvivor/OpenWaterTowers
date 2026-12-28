@@ -1,139 +1,102 @@
 # OpenWaterTowers
 
-OpenWaterTowers is an open source civic infrastructure database and field atlas
-for water towers, standpipes, and public water storage landmarks.
+OpenWaterTowers is an open record of water towers, standpipes and other public
+water-storage tanks. It covers part of Kootenai County in North Idaho so far:
+one site in Coeur d'Alene and six in Post Falls.
 
-The first dataset focuses on Coeur d'Alene, Hayden, Post Falls, Rathdrum, and
-nearby North Idaho. The long-term goal is to make the project useful anywhere:
-local contributors can verify sites from public viewpoints, attach public
-sources, add non-sensitive engineering/civic context, map approximate service
-areas when public data allows it, and publish evidence-backed records that
-happen to render on a map.
+Each record says what the structure is, who owns it, what public documents say
+about its size and age, and what is still unknown. The data is plain GeoJSON
+and JSON, and a small web page in this repository shows it on a map.
 
-The fuller project story, methodology, and current interpretation are at
-<https://josiahwilson.me/projects/openwatertowers/>.
+<img src="assets/post-falls-spokane-street-water-tower-2026-07-16-1.jpg" alt="The Spokane Street Water Tower, an old steel tank on four lattice legs, against a cloudy sky" width="380">
 
-## Goal
+*Spokane Street Water Tower in downtown Post Falls, built in 1908 and no longer
+used to store water.*
 
-Make water towers discoverable, documented, and historically legible without
-exposing sensitive operational details.
+## Recorded sites
 
-OpenWaterTowers is meant to sit at the intersection of civic infrastructure,
-local history, field observation, geography, and public records. A good record
-should answer simple public-interest questions:
+There are seven records in [`data/towers.geojson`](data/towers.geojson). Each
+name below links to a photo of the site.
 
-- What is this structure?
-- Who owns or operates it?
-- What public water system or pressure/service area is it associated with?
-- What non-sensitive public facts are known about its age, size, type, and role?
-- What public sources support those claims?
+| Site | City | Type | Capacity (gallons) | Built | In use? |
+| --- | --- | --- | --- | --- | --- |
+| [Industrial Standpipe](assets/cda-industrial-standpipe-2026-06-14.jpg) | Coeur d'Alene | Steel standpipe | 2 million | 1999 or 2000 (sources disagree) | Not confirmed |
+| [Hope Avenue Water Tower](assets/post-falls-hope-ave-water-tower-2026-06-30-1.jpg) | Post Falls | Elevated steel tower | 1 million (inferred) | Unknown | Not confirmed |
+| [North Postfalls Standpipe](assets/post-falls-north-postfalls-standpipe-2026-06-30-1.jpg) | Post Falls | Steel standpipe | 3.5 million (likely) | 2003 (likely) | Not confirmed |
+| [Beck Road Standpipe](assets/post-falls-beck-road-standpipe-2026-07-16-1.jpg) | Post Falls | Steel standpipe | Unknown | Unknown | Not confirmed |
+| [Spokane Street Water Tower](assets/post-falls-spokane-street-water-tower-2026-07-16-1.jpg) | Post Falls | Elevated steel tower | Unknown | 1908 | **No, retired.** A campaign to preserve it started in July 2026 |
+| [Ford Rock Tank](assets/post-falls-ford-rock-tank-2026-07-16-1.jpg) | Post Falls | Ground-level steel tank | 260,000 | 1979 | **No, inactive** in the City's 2018 water plan |
+| [Reilly Reservoirs](assets/post-falls-reilly-reservoirs-2026-07-16-4.jpg) | Post Falls | Two ground-level concrete tanks | 2 million (1 million each) | First tank 1983 or 1986 (the plan gives both), second 1994 | Yes, in the City's 2018 water plan |
 
-## Current Records
+All seven are marked `verified` in the data. That means the site was seen and
+photographed in person in June or July 2026, and its owner was matched to
+public records. It does not mean every detail is settled:
 
-- City of Coeur d'Alene Industrial Standpipe near Hanley Ave and N Carrington
-  Ln. See the
-  [`Industrial Standpipe research coverage`](docs/INDUSTRIAL_STANDPIPE_RESEARCH.md)
-  log for captured facts, source classes checked, and known gaps.
+- "Inferred" and "likely" mean a public source describes a tank like this one,
+  but does not clearly name this site.
+- "Not confirmed" means no source in the record says whether the tank is in
+  use today.
+- The Ford Rock and Reilly entries rest on a 2018 plan and need a newer source.
 
-## Candidate Layer
+Every record also lists its own open questions. The Industrial Standpipe has a
+separate [research log](docs/INDUSTRIAL_STANDPIPE_RESEARCH.md).
 
-Candidate records live in [`data/candidates.geojson`](data/candidates.geojson).
-They are not verified field records yet. The first candidate batch comes from
-OpenStreetMap features tagged `man_made=water_tower` in the Coeur d'Alene,
-Hayden, Post Falls, Rathdrum, and nearby Kootenai County corridor.
+## Candidates (not verified)
 
-Use the candidate layer as a route-planning and research queue:
+[`data/candidates.geojson`](data/candidates.geojson) lists nine more places in
+and around Coeur d'Alene, Dalton Gardens, Hayden and Rathdrum that may have a
+water tower. Treat them as leads. None has a field photo, a confirmed owner or
+a matching public document yet.
 
-- verify from public roads only
-- take a clean public-facing photo
-- match the site to a public utility/city/water-district source
-- fill in owner, tank type, capacity, build year, and source links
-- move the record to `data/towers.geojson` once verified
+- Five come from [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Four were added by this project, mostly from looking at maps. One of these, in
+  North Hayden, has been seen in Google Street View but not in person.
+- One, in northwest Coeur d'Alene, has no apparent public view. Please don't
+  visit it. It can only be checked from satellite images and public records.
 
-## Service Areas
+## See the map
 
-Service-area records live in
-[`data/service-areas.geojson`](data/service-areas.geojson). This layer is for
-publicly documented water-service areas, pressure zones, districts, or other
-non-sensitive coverage boundaries that help explain what a tower supports.
-
-Good service-area sources include:
-
-- city water system master plans
-- utility service-area maps
-- water district public maps
-- public council packets and engineering reports
-- state or local public water system records
-
-Use conservative geometry. Prefer official public polygons. If only a diagram
-or prose description is available, mark the geometry as `approximate` and cite
-the source clearly. Do not trace or publish restricted utility maps.
-
-## Data Model
-
-Tower records live in [`data/towers.geojson`](data/towers.geojson). Each
-feature uses standard GeoJSON point geometry plus a `properties` object for
-civic and engineering notes. Richer database tables live beside the map layer:
-
-- [`data/operators.json`](data/operators.json)
-- [`data/sources.json`](data/sources.json)
-- [`data/photos.json`](data/photos.json)
-- [`data/projects.json`](data/projects.json)
-- [`data/claims.json`](data/claims.json)
-- [`data/service-areas.geojson`](data/service-areas.geojson)
-
-See [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) for the full schema direction.
-
-Important fields:
-
-- `name`
-- `aliases`
-- `operatorId`
-- `ownerOperator`
-- `structureType`
-- `serviceAreaIds`
-- `serviceRole`
-- `sourceIds`
-- `photoIds`
-- `projectIds`
-- `claimIds`
-- `capacityGallons`
-- `heightFeet`
-- `constructedDisplay`
-- `confidence`
-- `publicNotes`
-- `sources`
-
-## Publishing Rules
-
-- Use photos taken from public viewpoints only.
-- Do not trespass or cross fences.
-- Do not publish access instructions, gate details, lock details, alarm details,
-  or other operational/security information.
-- Crop or blur telecom/RF/security signage unless it is directly necessary for
-  public-record verification.
-- Treat service-area geometry as civic context, not operational guidance.
-- Prefer public documents, city packets, utility plans, legal notices, and field
-  observations.
-
-## Contributing
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the field-verification workflow,
-data standards, and safety rules. Use the
-[`Field Visit Checklist`](docs/FIELD_CHECKLIST.md) before visiting candidate
-locations.
-
-## License
-
-Code is licensed under the MIT License. Data and original documentation are
-licensed under CC BY 4.0 unless a source-specific restriction applies.
-
-## Local Preview
-
-From this folder:
+There is no hosted version of the map right now. To run it on your computer,
+you need Python 3 and an internet connection. From this folder:
 
 ```sh
 python3 -m http.server 4173
 ```
 
-Then open <http://localhost:4173>.
+Then open <http://localhost:4173>. Recorded sites and candidates have different
+markers, and clicking one shows its details and sources.
+
+## What's in the data
+
+| File | Contents |
+| --- | --- |
+| [`data/towers.geojson`](data/towers.geojson) | The seven recorded sites |
+| [`data/candidates.geojson`](data/candidates.geojson) | The nine unverified candidates |
+| [`data/photos.json`](data/photos.json) | Details for the 20 site photos in `assets/` |
+| [`data/sources.json`](data/sources.json) | The documents, map records and field visits behind the records |
+| [`data/claims.json`](data/claims.json) | Single facts, each tied to its sources |
+| [`data/operators.json`](data/operators.json) | The three water utilities that own the sites |
+| [`data/projects.json`](data/projects.json) | Construction and repainting projects, so far only for the Industrial Standpipe |
+| [`data/service-areas.geojson`](data/service-areas.geojson) | One Coeur d'Alene pressure zone, described but not drawn on the map |
+
+[`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) explains the fields.
+
+## Contributing
+
+Corrections, public documents, local history and photos of candidates are all
+useful. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), and use the
+[field visit checklist](docs/FIELD_CHECKLIST.md) before you go to a site.
+
+The main rules:
+
+- Take photos only from public places. Don't trespass or cross fences.
+- Don't publish access instructions, or details of gates, locks, alarms or
+  other security.
+- Crop or blur security and telecom signs unless the record needs them.
+- Cite a public source, and write `unknown` rather than guess.
+
+## License
+
+The code is under the [MIT License](LICENSE). The data and original
+documentation are under CC BY 4.0, except where a source has its own terms, as
+OpenStreetMap does. See [`DATA_LICENSE.md`](DATA_LICENSE.md).
