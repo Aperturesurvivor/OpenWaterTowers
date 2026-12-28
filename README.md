@@ -54,8 +54,9 @@ a matching public document yet.
 - Five come from [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Four were added by this project, mostly from looking at maps. One of these, in
   North Hayden, has been seen in Google Street View but not in person.
-- One, in northwest Coeur d'Alene, has no apparent public view. Please don't
-  visit it. It can only be checked from satellite images and public records.
+- Another of those four, in northwest Coeur d'Alene, has no apparent public view.
+  Please don't visit it. It can only be checked from satellite images and public
+  records.
 
 ## See the map
 
