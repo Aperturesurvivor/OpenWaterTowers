@@ -17,9 +17,10 @@ The README repeats site names, capacities, years, statuses and counts from
 
 ## Known problems
 
-- The repository's website link points to a project page that returns 404 (seen
-  2026-12-28). The link was removed from the README. The repository setting
-  still has it.
+- The project has no web page. Its old one,
+  `https://josiahwilson.me/projects/openwatertowers/`, returns 404 (seen
+  2026-12-28), so the link was removed from the README and from the repository's
+  website setting. Put it back if the page returns.
 - `assets/current-preview.png` and `assets/current-preview-mobile.png` show an
   early version with one site and an old project name. The README does not use
   them. Retake them before using them.
